@@ -2,7 +2,6 @@
 
 ## Overview
 
-This document describes the experimental datasets supporting the paper "Resilient Multi-homing Architecture for LEO Mega-Constellation Networks Based on IPv6" submitted to IEEE Transactions on Aerospace and Electronic Systems.
 
 All results are generated using controlled random seeds with 95% confidence intervals for statistical rigor.
 

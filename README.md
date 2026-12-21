@@ -3,7 +3,6 @@
 This repository contains the simulator, experiment configurations, and analysis scripts for the paper:
 
 > **RMSA: An IPv6-Based Resilient Multi-Homing Architecture for LEO Satellite Networks**  
-> *Submitted to IEEE Transactions on Mobile Computing*
 
 ## Overview
 
