@@ -1,0 +1,22 @@
+{
+  "mode": "qualification",
+  "scales": [
+    264,
+    528,
+    1056
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "attacks": [],
+  "methods": [
+    "SPR",
+    "SMH",
+    "MPTCP",
+    "RMSA"
+  ],
+  "duration_sec": 20,
+  "config_sha256": "b5651e0879768e77b2adb2e2fcad4ad034e4024502db7938c186985310f1cb3f"
+}

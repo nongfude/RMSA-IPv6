@@ -1,0 +1,22 @@
+mode,contrast,metric,n_events,mean,ci95_low,ci95_high
+multi_active,absolute,modeled_outage_ms,5,0.1810439997643698,0.14378240840448323,0.21830559112425638
+multi_active,absolute,packets_lost_during_outage,5,0.0,0.0,0.0
+multi_active,absolute,service_window_pdr,5,1.0,1.0,1.0
+multi_active,absolute,local_protocol_elapsed_ms,5,0.6559119998564711,0.40594386944255667,0.9058801302703855
+multi_active,absolute,modeled_control_delay_ms,5,16.729179052083733,13.011925413889513,20.446432690277955
+predictive_preauth,absolute,modeled_outage_ms,5,16.888995051952175,13.17884515272488,20.599144951179472
+predictive_preauth,absolute,packets_lost_during_outage,5,0.88,0.6578843915841766,1.1021156084158235
+predictive_preauth,absolute,service_window_pdr,5,0.9912,0.9889788439158418,0.9934211560841582
+predictive_preauth,absolute,local_protocol_elapsed_ms,5,0.5466360001446446,0.43589449816349557,0.6573775021257937
+predictive_preauth,absolute,modeled_control_delay_ms,5,16.729179052083733,13.011925413889513,20.446432690277955
+single_reactive,absolute,modeled_outage_ms,5,23.58841067274429,18.37165521705804,28.805166128430535
+single_reactive,absolute,packets_lost_during_outage,5,1.2,0.7698749738363939,1.630125026163606
+single_reactive,absolute,service_window_pdr,5,0.988,0.9836987497383639,0.9923012502616361
+single_reactive,absolute,local_protocol_elapsed_ms,5,0.6649760001164395,0.44786631943739075,0.8820856807954883
+single_reactive,absolute,modeled_control_delay_ms,5,23.420850672917226,18.216695579445318,28.625005766389133
+multi_active,multi_active minus single_reactive,modeled_outage_ms,5,-23.40736667297992,-28.625990785955633,-18.188742560004204
+multi_active,multi_active minus single_reactive,packets_lost_during_outage,5,-1.2,-1.630125026163606,-0.7698749738363939
+multi_active,multi_active minus single_reactive,service_window_pdr,5,0.01200000000000001,0.007698749738363946,0.016301250261636077
+predictive_preauth,predictive_preauth minus single_reactive,modeled_outage_ms,5,-6.699415620792114,-8.206373757614987,-5.192457483969241
+predictive_preauth,predictive_preauth minus single_reactive,packets_lost_during_outage,5,-0.32,-0.6966153376696878,0.05661533766968768
+predictive_preauth,predictive_preauth minus single_reactive,service_window_pdr,5,0.0032000000000000028,-0.000566153376696877,0.006966153376696883

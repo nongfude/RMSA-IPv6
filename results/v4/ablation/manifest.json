@@ -1,0 +1,22 @@
+{
+  "mode": "ablation",
+  "scales": [
+    528
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "attacks": [
+    "blackhole",
+    "ddos",
+    "link_flooding"
+  ],
+  "methods": [
+    "RMSA",
+    "RMSA-no-q-update"
+  ],
+  "duration_sec": 60,
+  "config_sha256": "4d7662d1707601be7b4e7de3b30f21a36351533a2e1667a2d5b9521670f1ebf9"
+}

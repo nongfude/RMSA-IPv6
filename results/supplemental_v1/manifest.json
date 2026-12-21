@@ -1,0 +1,33 @@
+{
+  "purpose": "paired STAR mechanism ablation and forwarding-witness sensitivity",
+  "scale": 528,
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "attacks": [
+    "blackhole",
+    "ddos",
+    "link_flooding"
+  ],
+  "mechanisms": [
+    "RMSA",
+    "RMSA-no-risk-guard",
+    "RMSA-no-witness",
+    "RMSA-no-outcome-feedback"
+  ],
+  "witness_attacks": [
+    "blackhole",
+    "link_flooding"
+  ],
+  "witness_drop_rates": [
+    0.2,
+    0.5,
+    0.8
+  ],
+  "duration_sec": 20,
+  "source_fingerprint": "a1dcc78540e2cc12c6aab87a80ebcba1c5ba54a5f337d0a535e97b0e3f46bb78"
+}

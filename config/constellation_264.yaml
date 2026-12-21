@@ -1,0 +1,20 @@
+# Medium-scale constellation: 264 satellites (Walker Delta 264/12/1)
+constellation:
+  name: "Walker Delta 264/12/1"
+  total_satellites: 264
+  num_planes: 12
+  satellites_per_plane: 22
+  altitude_km: 780
+  inclination_deg: 86.4
+  phase_factor: 1
+
+infrastructure:
+  num_ground_stations: 100
+  num_user_terminals: 200
+
+links:
+  isl_max_range_km: 2800
+  isl_capacity_gbps: 10
+  user_sat_min_elevation_deg: 25
+  user_sat_capacity_mbps_min: 50
+  user_sat_capacity_mbps_max: 250

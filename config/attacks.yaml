@@ -1,0 +1,234 @@
+# Attack Scenario Configurations
+# For evaluating RMSA-IPv6 resilience
+
+attacks:
+  # Global attack settings
+  enabled: true
+  start_time_sec: 7200  # Start attacks after 2-hour warmup
+  duration_sec: 86400  # 24-hour attack window
+
+  # Attack scenarios
+  scenarios:
+    # Scenario 1: RF Jamming
+    - name: "rf_jamming"
+      enabled: true
+      type: "rf_jamming"
+
+      parameters:
+        # Percentage of links to jam
+        affected_links_percentage: 20.0
+
+        # Jamming strategy
+        strategy: "random"  # or "targeted_high_traffic", "geographic_region"
+
+        # Target selection
+        target_type: "user_satellite_links"  # or "isl", "feeder_links", "all"
+
+        # Jamming characteristics
+        jamming_power_dbm: 30.0
+        jamming_bandwidth_mhz: 500.0
+        jamming_pattern: "continuous"  # or "intermittent", "pulsed"
+
+        # Intermittent jamming (if pattern = "intermittent")
+        duty_cycle: 0.5  # 50% on, 50% off
+        on_duration_sec: 10.0
+        off_duration_sec: 10.0
+
+        # Dynamic behavior
+        dynamic_targets: false
+        retarget_interval_sec: 300.0
+
+      # Attack schedule
+      schedule:
+        start_offset_sec: 0
+        duration_sec: 86400
+        repeat: false
+
+    # Scenario 2: Routing Manipulation
+    - name: "routing_manipulation"
+      enabled: true
+      type: "routing_manipulation"
+
+      parameters:
+        # Percentage of compromised nodes
+        compromised_nodes_percentage: 5.0
+
+        # Compromise strategy
+        compromise_strategy: "random"  # or "hub_nodes", "border_nodes"
+
+        # Attack types
+        attack_behaviors:
+          - type: "false_routing_advertisements"
+            enabled: true
+            false_cost_multiplier: 0.1  # Advertise 10x lower cost
+            advertisement_interval_sec: 5.0
+
+          - type: "packet_dropping"
+            enabled: true
+            drop_rate: 0.3  # Drop 30% of forwarded packets
+            selective_drop: false  # If true, only drop certain flows
+
+          - type: "packet_delay"
+            enabled: true
+            added_delay_ms: 100.0
+            delay_variance_ms: 50.0
+
+          - type: "route_oscillation"
+            enabled: true
+            oscillation_period_sec: 60.0
+
+        # Stealthiness
+        stealthy_mode: true
+        max_anomaly_score: 0.4  # Stay below detection threshold
+
+      schedule:
+        start_offset_sec: 0
+        duration_sec: 86400
+        repeat: false
+
+    # Scenario 3: Ground Station DDoS
+    - name: "ground_station_ddos"
+      enabled: true
+      type: "ddos"
+
+      parameters:
+        # Target ground stations
+        num_target_stations: 5
+        target_selection: "random"  # or "high_traffic", "geographic"
+
+        # Attack traffic
+        attack_rate_mbps: 1000.0  # Per attacking source
+        num_attack_sources: 1000  # Distributed attack sources
+
+        # Traffic characteristics
+        packet_size_bytes: 64  # Small packets for max PPS
+        traffic_pattern: "constant"  # or "pulsed", "ramp_up"
+
+        # Protocol-level attacks
+        attack_types:
+          - type: "syn_flood"
+            enabled: true
+            syn_rate_pps: 10000
+
+          - type: "udp_flood"
+            enabled: true
+            udp_rate_mbps: 500.0
+
+          - type: "http_flood"
+            enabled: false
+            http_requests_per_sec: 5000
+
+        # Amplification attacks
+        amplification:
+          enabled: false
+          amplification_factor: 50.0
+
+      schedule:
+        start_offset_sec: 3600  # Start 1 hour into attack window
+        duration_sec: 7200  # 2-hour DDoS
+        repeat: false
+
+    # Scenario 4: Coordinated Multi-Vector Attack
+    - name: "coordinated_attack"
+      enabled: true
+      type: "coordinated"
+
+      parameters:
+        # Combine multiple attack types
+        sub_attacks:
+          - name: "rf_jamming_coordinated"
+            type: "rf_jamming"
+            affected_links_percentage: 10.0
+            start_offset_sec: 0
+
+          - name: "routing_manipulation_coordinated"
+            type: "routing_manipulation"
+            compromised_nodes_percentage: 3.0
+            start_offset_sec: 300  # Start 5 min after jamming
+
+          - name: "ddos_coordinated"
+            type: "ddos"
+            num_target_stations: 2
+            attack_rate_mbps: 500.0
+            start_offset_sec: 600  # Start 10 min after jamming
+
+        # Coordination strategy
+        coordination: "sequential_escalation"  # or "simultaneous", "adaptive"
+
+        # Adaptive behavior
+        adaptive:
+          enabled: true
+          adjust_based_on_detection: true
+          increase_intensity_if_undetected: true
+          decrease_intensity_if_detected: true
+          adaptation_interval_sec: 300
+
+      schedule:
+        start_offset_sec: 0
+        duration_sec: 86400
+        repeat: false
+
+    # Scenario 5: Satellite Compromise (Insider Threat)
+    - name: "satellite_compromise"
+      enabled: false  # Optional advanced scenario
+      type: "insider_threat"
+
+      parameters:
+        compromised_satellites: 10
+        compromise_type: "full_control"  # or "partial", "software_bug"
+
+        malicious_behaviors:
+          - type: "eavesdropping"
+            enabled: true
+            target_flows: "random"  # or "high_value"
+
+          - type: "data_manipulation"
+            enabled: false
+            manipulation_rate: 0.01
+
+          - type: "selective_forwarding"
+            enabled: true
+            forwarding_rate: 0.8  # Drop 20%
+
+          - type: "false_key_distribution"
+            enabled: false
+
+      schedule:
+        start_offset_sec: 10800  # 3 hours into attack window
+        duration_sec: 21600  # 6 hours
+        repeat: false
+
+  # Defense evaluation metrics
+  evaluation:
+    # Detection metrics
+    measure_detection_rate: true
+    measure_false_positive_rate: true
+    measure_detection_latency: true
+
+    # Resilience metrics
+    measure_availability_impact: true
+    measure_latency_impact: true
+    measure_throughput_impact: true
+    measure_packet_loss_impact: true
+
+    # Recovery metrics
+    measure_recovery_time: true
+    measure_handoff_success_rate: true
+    measure_multi_homing_effectiveness: true
+
+    # Security metrics
+    measure_attack_success_rate: true
+    measure_compromised_data_percentage: true
+
+  # Baseline comparison
+  baseline:
+    run_without_attacks: true
+    run_without_rmsa: false  # Compare with/without RMSA-IPv6
+
+  # Logging
+  logging:
+    log_attack_events: true
+    log_detection_events: true
+    log_defense_actions: true
+    log_level: "INFO"
+    output_dir: "results/attacks/"

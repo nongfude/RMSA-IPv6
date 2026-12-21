@@ -1,0 +1,74 @@
+# Minimal algorithms config for testing
+
+algorithms:
+  isolation_forest:
+    n_estimators: 8
+    max_samples: 256
+    contamination: 0.05
+    random_state: 42
+    anomaly_threshold: 0.65
+
+  star_algorithm:
+    initial_candidate_weights: [0.25, 0.25, 0.0, 0.5]
+    action_feature_dimension: 4
+    risk_guard_enabled: false
+    edge_risk_threshold: 0.4
+    path_set_size: 3
+    path_risk_cost_ms: 1000.0
+    path_hop_cost_ms: 1.0
+    path_node_risk_guard: false
+    path_node_risk_threshold: 0.5
+    path_evidence_refresh_interval: 512
+    state_action_interactions: true
+    max_route_hops: 64
+    learning_rate:
+      initial: 0.01
+      decay_rate: 0.9995
+      min_value: 0.001
+
+    discount_factor: 0.95
+
+    exploration:
+      epsilon_initial: 0.3
+      epsilon_decay: 0.999
+      epsilon_min: 0.05
+
+    state_features:
+      dimension: 50  # Fixed: add dimension key
+
+    action_space:
+      max_paths: 3  # Fixed: add max_paths key
+
+    experience_replay:
+      buffer_size: 1000
+      batch_size: 32
+      min_size: 100
+
+    target_update_frequency: 1000
+    update_every_n_packets: 10
+
+  mh_skap:
+    phases:
+      pre_authentication:
+        enabled: true
+        prediction_window_sec: 10.0
+
+      threshold_key_generation:
+        threshold_t: 2
+        total_shares_n: 3
+
+      vouching:
+        enabled: true
+        min_vouches_required: 2
+
+      handoff:
+        trigger_threshold_db: -120.0
+
+    cryptography:
+      signature:
+        algorithm: "ECDSA"
+        curve: "P-256"
+
+      encryption:
+        algorithm: "AES-GCM"
+        key_size_bits: 128

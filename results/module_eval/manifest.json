@@ -1,0 +1,38 @@
+{
+  "detector": {
+    "train_normal": 512,
+    "test_per_scenario": 256,
+    "validation_normal": 256,
+    "scenarios": [
+      "normal",
+      "blackhole",
+      "ddos",
+      "link_flooding"
+    ],
+    "threshold_calibration": "95th percentile of validation-normal scores",
+    "telemetry": "controlled synthetic windows passed through FeatureExtractor",
+    "random_seeds": [
+      1001,
+      1501,
+      2001,
+      3001,
+      3002,
+      3003,
+      8000
+    ]
+  },
+  "handoff": {
+    "trials_per_mode": 20,
+    "modes": [
+      "predictive",
+      "emergency"
+    ],
+    "measurement": "logical protocol messages and local software execution cost",
+    "network_propagation": "not modeled",
+    "packet_loss": "not measurable without a data-plane handoff integration"
+  },
+  "integration": {
+    "status": "not evaluated",
+    "reason": "detector outputs, STAR route control, and MH-SKAP are not wired into one simulator event path"
+  }
+}

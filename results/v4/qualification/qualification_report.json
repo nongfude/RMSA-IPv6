@@ -1,0 +1,135 @@
+{
+  "thresholds": {
+    "min_packets": 100,
+    "min_pdr": 0.95,
+    "min_route_availability": 0.95
+  },
+  "scales": [
+    {
+      "scale": 264,
+      "seed": 42,
+      "methods": [
+        "MPTCP",
+        "RMSA",
+        "SMH",
+        "SPR"
+      ],
+      "n_packets_min": 900,
+      "pdr_min": 1.0,
+      "route_availability_min": 1.0,
+      "qualified": true
+    },
+    {
+      "scale": 264,
+      "seed": 43,
+      "methods": [
+        "MPTCP",
+        "RMSA",
+        "SMH",
+        "SPR"
+      ],
+      "n_packets_min": 900,
+      "pdr_min": 1.0,
+      "route_availability_min": 1.0,
+      "qualified": true
+    },
+    {
+      "scale": 264,
+      "seed": 44,
+      "methods": [
+        "MPTCP",
+        "RMSA",
+        "SMH",
+        "SPR"
+      ],
+      "n_packets_min": 900,
+      "pdr_min": 1.0,
+      "route_availability_min": 1.0,
+      "qualified": true
+    },
+    {
+      "scale": 528,
+      "seed": 42,
+      "methods": [
+        "MPTCP",
+        "RMSA",
+        "SMH",
+        "SPR"
+      ],
+      "n_packets_min": 900,
+      "pdr_min": 1.0,
+      "route_availability_min": 1.0,
+      "qualified": true
+    },
+    {
+      "scale": 528,
+      "seed": 43,
+      "methods": [
+        "MPTCP",
+        "RMSA",
+        "SMH",
+        "SPR"
+      ],
+      "n_packets_min": 900,
+      "pdr_min": 1.0,
+      "route_availability_min": 1.0,
+      "qualified": true
+    },
+    {
+      "scale": 528,
+      "seed": 44,
+      "methods": [
+        "MPTCP",
+        "RMSA",
+        "SMH",
+        "SPR"
+      ],
+      "n_packets_min": 900,
+      "pdr_min": 1.0,
+      "route_availability_min": 1.0,
+      "qualified": true
+    },
+    {
+      "scale": 1056,
+      "seed": 42,
+      "methods": [
+        "MPTCP",
+        "RMSA",
+        "SMH",
+        "SPR"
+      ],
+      "n_packets_min": 900,
+      "pdr_min": 1.0,
+      "route_availability_min": 1.0,
+      "qualified": true
+    },
+    {
+      "scale": 1056,
+      "seed": 43,
+      "methods": [
+        "MPTCP",
+        "RMSA",
+        "SMH",
+        "SPR"
+      ],
+      "n_packets_min": 900,
+      "pdr_min": 1.0,
+      "route_availability_min": 1.0,
+      "qualified": true
+    },
+    {
+      "scale": 1056,
+      "seed": 44,
+      "methods": [
+        "MPTCP",
+        "RMSA",
+        "SMH",
+        "SPR"
+      ],
+      "n_packets_min": 900,
+      "pdr_min": 1.0,
+      "route_availability_min": 1.0,
+      "qualified": true
+    }
+  ]
+}

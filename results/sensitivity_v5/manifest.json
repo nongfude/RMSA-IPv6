@@ -1,0 +1,44 @@
+{
+  "purpose": "paired sensitivity analysis for duration, Q updates, access diversity, and witness loss",
+  "scale": 528,
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "horizon_attacks": [
+    "blackhole",
+    "link_flooding"
+  ],
+  "access_attacks": [
+    "blackhole",
+    "ddos",
+    "link_flooding"
+  ],
+  "access_seeds": [
+    42,
+    43,
+    44
+  ],
+  "witness_seeds": [
+    42,
+    43,
+    44
+  ],
+  "durations_sec": [
+    20,
+    60
+  ],
+  "access_limits": [
+    1,
+    3
+  ],
+  "witness_miss_rates": [
+    0.2,
+    0.5
+  ],
+  "planned_jobs": 104,
+  "simulator_fingerprint": "3dd0a485531d4d5455db3d7ae399f192b2d82807903ce52dd5c4682ec5783f36"
+}

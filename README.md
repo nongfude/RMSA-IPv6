@@ -1,281 +1,181 @@
-# RMSA-IPv6: Resilient Multi-homing Architecture for LEO Mega-Constellation Networks
+# RMSA: IPv6-Based Resilient Multi-Homing Architecture for LEO Satellite Networks
 
-This repository contains the simulation code and experimental data supporting the paper:
+This repository contains the simulator, experiment configurations, and analysis scripts for the paper:
 
-**"Resilient Multi-homing Architecture for LEO Mega-Constellation Networks Based on IPv6"**
+> **RMSA: An IPv6-Based Resilient Multi-Homing Architecture for LEO Satellite Networks**  
+> *Submitted to IEEE Transactions on Mobile Computing*
 
-*Submitted to IEEE Transactions on Aerospace and Electronic Systems*
+## Overview
 
----
+RMSA coordinates telemetry-based anomaly detection, security-aware routing (STAR), and authenticated satellite handoff (MH-SKAP) to maintain service continuity in LEO satellite networks under topology changes and forwarding attacks.
 
 ## Repository Structure
 
 ```
-RMSA-IPv6-Code/
-├── src/                          # Source code
-│   ├── constellation/            # Orbital propagation (Skyfield/SGP4)
-│   ├── network/                  # Network simulation (NetworkX)
-│   ├── perception/               # Isolation Forest anomaly detection
-│   ├── decision/                 # STAR Q-learning routing
-│   ├── execution/                # MH-SKAP protocol simulation
-│   └── attacks/                  # Attack scenario implementations
-├── results/                      # Experimental results
-│   ├── scalability/              # Multi-scale experiments (66-1584 satellites)
-│   ├── attack_scenarios/         # Attack resilience experiments
-│   └── convergence/              # Q-learning convergence data
-├── config/                       # Configuration files
-│   ├── constellation_66.yaml
-│   ├── constellation_264.yaml
-│   ├── constellation_1056.yaml
-│   └── constellation_1584.yaml
-├── scripts/                      # Analysis and plotting scripts
-│   ├── plot_scalability.py
-│   ├── plot_convergence.py
-│   ├── plot_attack_resilience.py
-│   └── extract_statistics.py
-└── requirements.txt              # Python dependencies
+RMSA-IPv6/
+├── src/                    # Source code for three-layer architecture
+│   ├── perception/         # Isolation Forest anomaly detection
+│   ├── decision/           # STAR Q-learning routing controller
+│   ├── execution/          # MH-SKAP authenticated handoff
+│   ├── network/            # IPv6 addressing and routing
+│   ├── orbit/              # Walker constellation and SGP4 propagation
+│   └── simulation/         # Main simulator engine
+├── config/                 # Constellation and algorithm configurations
+├── experiments/            # Experiment runners and analysis scripts
+├── tests/                  # Unit and integration tests
+└── results/v4/             # Experimental results (JSON + CSV)
+    ├── qualification/      # Attack-free connectivity validation
+    ├── security/           # Security experiments (3 attacks × 3 scales)
+    ├── ablation/           # STAR component ablation studies
+    └── access_diversity_*/ # Multi-homing access experiments
 ```
 
----
+## Requirements
 
-## Environment Setup
-
-### System Requirements
-
-- **Python**: 3.8 or higher
-- **RAM**: Minimum 16 GB (32 GB recommended for 1584-satellite simulations)
-- **CPU**: Multi-core processor (Intel i7 / AMD Ryzen or equivalent)
-- **OS**: Linux, macOS, or Windows with WSL
-
-### Dependencies
-
-Install Python dependencies:
+Python 3.8+ with dependencies listed in `requirements.txt`:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-**Key Libraries:**
-- `skyfield` (2.0+): SGP4 orbital propagation
-- `networkx` (2.8+): Graph-based routing
-- `scikit-learn` (1.2+): Isolation Forest anomaly detection
-- `numpy` (1.23+), `scipy` (1.10+): Numerical computation
-- `matplotlib` (3.6+), `seaborn` (0.12+): Visualization
-- `pyyaml` (6.0+): Configuration parsing
+Key dependencies:
+- **skyfield**: SGP4 orbital propagation
+- **networkx**: Graph-based routing
+- **scikit-learn**: Isolation Forest detector
+- **cryptography**: ECDSA and AES-GCM implementation
 
-### C++ Cryptographic Benchmarks (Optional)
+## Reproducibility
 
-Cryptographic latencies in Table II were measured using C++/OpenSSL 3.0:
+### Preflight Check
 
-```bash
-cd crypto_benchmarks/
-mkdir build && cd build
-cmake ..
-make
-./benchmark_ecdsa
-./benchmark_aes_gcm
-./benchmark_shamir
-```
-
-Hardware tested:
-- **User terminal**: ARMv8 Cortex-A72 @ 1.8 GHz
-- **Satellite**: ARM Cortex-A53 @ 1.2 GHz
-
----
-
-## Running Simulations
-
-### Quick Start: Small-Scale Validation (66 satellites)
+Verify the environment before running experiments:
 
 ```bash
-python src/main.py --config config/constellation_66.yaml --seeds 10 --duration 300 --output results/test_run/
+python -m pytest tests/test_preflight.py -v
 ```
 
-Expected runtime: ~15 minutes on standard laptop
+### Main Routing Experiments (Paper Section IV.A-B)
 
-### Scalability Experiments
+Reproduce the 3-scale × 3-seed × 4-method routing comparison:
 
 ```bash
-# 66 satellites (10 seeds, 300s duration)
-python src/main.py --config config/constellation_66.yaml --seeds 10 --duration 300
+# Attack-free qualification
+python experiments/run_experiment_matrix.py qualification \
+    --scales 264,528,1056 --seeds 42,43,44 --duration 20
 
-# 264 satellites (10 seeds, 300s duration)
-python src/main.py --config config/constellation_264.yaml --seeds 10 --duration 300
+# Security experiments (blackhole, DDoS, link flooding)
+python experiments/run_experiment_matrix.py security \
+    --scales 264,528,1056 --seeds 42,43,44 --duration 20
 
-# 1056 satellites (10 seeds, 300s duration)
-python src/main.py --config config/constellation_1056.yaml --seeds 10 --duration 300
-
-# 1584 satellites (5 seeds, 60s duration - computational constraint)
-python src/main.py --config config/constellation_1584.yaml --seeds 5 --duration 60
+# Generate summary tables and paired contrasts
+python experiments/summarize_experiment_matrix.py
 ```
 
-### Attack Scenario Experiments
+**Outputs**: `results/v4/security/summary.csv`, `paired_contrasts.csv`, `paired_ci95.csv`
+
+### STAR Component Ablation (Paper Section IV.C.1)
 
 ```bash
-# RF jamming attack (20% user links)
-python src/main.py --config config/constellation_66.yaml --attack rf_jamming --intensity 0.2
-
-# Routing manipulation (5% compromised satellites)
-python src/main.py --config config/constellation_66.yaml --attack routing_manipulation --intensity 0.05
-
-# Ground station DDoS (5 stations at 10 Gbps)
-python src/main.py --config config/constellation_66.yaml --attack gs_ddos --targets 5 --rate 10000
-
-# Coordinated multi-vector attack
-python src/main.py --config config/constellation_66.yaml --attack coordinated
+python experiments/run_sensitivity_validation.py --mode ablation \
+    --scale 528 --seeds 42,43,44,45,46
 ```
 
----
-
-## Experimental Results
-
-All experimental results from the paper are available in `results/` directory:
-
-### Scalability Results (Table IV)
-
-```
-results/scalability/scale_66_n10_d300s.json
-results/scalability/scale_264_n10_d300s.json
-results/scalability/scale_1056_n10_d300s.json
-results/scalability/scale_1584_n5_d60s.json
-```
-
-Each JSON file contains:
-- Per-seed measurements (availability, latency, throughput, CPU utilization)
-- Mean ± 95% confidence intervals
-- Timestamp and configuration metadata
-
-### Attack Resilience Results (Table V)
-
-```
-results/attack_scenarios/rf_jamming_scale66_n10.json
-results/attack_scenarios/routing_manip_scale66_n10.json
-results/attack_scenarios/gs_ddos_scale66_n10.json
-results/attack_scenarios/coordinated_scale66_n10.json
-```
-
-### Convergence Analysis (Figure 5)
-
-```
-results/convergence/star_qlearning_convergence.json
-results/convergence/baseline_qlearning_convergence.json
-```
-
----
-
-## Reproducing Paper Results
-
-### Table III: Performance Under Normal Conditions
+### Detector Evaluation (Paper Section IV.D)
 
 ```bash
-python scripts/extract_statistics.py --input results/scalability/scale_66_n10_d300s.json --table 3
+python experiments/evaluate_modules.py detector
 ```
 
-### Table IV: Scalability Across Constellation Sizes
+### Multi-homing Access Diversity (Paper Section IV.E.1)
 
 ```bash
-python scripts/extract_statistics.py --table 4 \
-    --files results/scalability/scale_*_n*.json
+python experiments/run_supplemental_v1.py access_diversity \
+    --scale 528 --seeds 42,43,44
 ```
 
-### Table V: Attack Resilience
+### Cross-Layer Integration (Paper Section IV.E.3)
 
 ```bash
-python scripts/extract_statistics.py --table 5 \
-    --files results/attack_scenarios/*_scale66_n10.json
+python experiments/run_system_integration.py \
+    --scale 528 --duration 180 --seeds 1,2,3,4,5
 ```
 
-### Figures
+## Included Results
+
+The `results/` directory contains aggregated experimental outputs reported in the paper:
+
+- **21 CSV files** (280 KB): Aggregated summaries and statistical contrasts
+  - `v4/qualification/summary.csv`: Attack-free qualification results
+  - `v4/security/summary.csv`: Main routing comparison (Table II in paper)
+  - `v4/security/paired_contrasts.csv`: Per-seed paired differences
+  - `v4/security/paired_ci95.csv`: 95% confidence intervals
+  - `v4/security/scale_cost.csv`: Controller overhead (Table III in paper)
+  - Additional summaries for ablation, detector, and multi-homing experiments
+
+- **Small JSON metadata** (< 50 KB):
+  - `qualification_report.json`: Qualification gate results
+  - `manifest.json`: Experiment configuration checksums
+
+**Note on raw data**: Individual per-packet trace files (553 JSON files, 378 MB) are not included in this repository to keep it lightweight. These detailed traces contain:
+- Packet-level delivery, latency, and route information
+- Attack target hits and forwarding evidence
+- Controller decision times and replay buffer updates
+
+The included CSV summaries contain all aggregated statistics reported in the paper. If you need access to the raw per-packet traces for deeper analysis, please open an issue.
+
+## Configuration
+
+### Constellation Parameters (`config/constellation_*.yaml`)
+
+- Walker Delta constellations: 264, 528, 1056 satellites
+- Altitude: 780 km, Inclination: 86.4°, Phase factor: 1
+- ISL: Free-space optical (1550 nm, 1.6 Gbps)
+- User links: Ka-band (50-250 Mbps)
+
+### Attack Scenarios (`config/attacks.yaml`)
+
+- **Blackhole**: 10% satellites drop all forwarded packets
+- **Satellite DDoS**: 15% satellites, 40% drop + 80 ms delay
+- **Link flooding**: 30% ISLs, 40% drop + 3× latency
+
+### STAR Parameters (`config/algorithms.yaml`)
+
+- Candidate paths: min-delay, risk-weighted, diverse (K_p ≤ 3)
+- Q-learning: α₀=0.01, γ=0.95, replay buffer=1000
+- Risk threshold: 0.30, evidence window: 20s
+
+## Testing
+
+Run the full test suite:
 
 ```bash
-# Figure 5: Q-learning convergence
-python scripts/plot_convergence.py --output figures/fig5_qlearning_convergence.png
-
-# Figure 6: RF jamming path switching
-python scripts/plot_attack_timeline.py --attack rf_jamming --output figures/fig6_jamming_path_switching.jpg
-
-# Figure 7: DDoS availability timeline
-python scripts/plot_attack_timeline.py --attack gs_ddos --output figures/fig7_ddos_availability_timeline.png
-
-# Figure 8: Scalability CPU utilization
-python scripts/plot_scalability.py --metric cpu --output figures/fig8_scalability_cpu.png
+python -m pytest tests/ -v
 ```
 
----
-
-## Configuration Parameters
-
-Key simulation parameters (aligned with Section IV-A):
-
-### Constellation Parameters
-- **Altitude**: 780 km
-- **Inclination**: 86.4° (Iridium-like)
-- **Walker Delta Pattern**: Various configurations (66/6/1 to 1584/72/1)
-- **ISL Range**: 2,800 km max
-- **ISL Capacity**: 10 Gbps (free-space optical @ 1,550 nm)
-- **User Link Capacity**: 50-250 Mbps (Ka-band)
-- **Minimum Elevation**: 25°
-
-### RMSA-IPv6 Architecture Parameters
-- **Multi-homing degree**: K = 3
-- **Isolation Forest trees (deployment)**: N_t = 8
-- **Isolation Forest subsampling**: ψ = 256
-- **Anomaly threshold**: θ_anomaly = 0.65
-- **Q-learning rate**: α = 0.01
-- **Q-learning discount**: γ = 0.95
-- **Feature dimension**: 50 (Table I)
-- **Key refresh interval**: 300 seconds
-
-### Statistical Parameters
-- **Random seeds**: 10 (Small/Medium/Large), 5 (Full-scale)
-- **Simulation duration**: 300s (Small/Medium/Large), 60s (Full-scale)
-- **Confidence interval**: 95% (1.96σ/√n)
-- **Significance level**: α = 0.05 (two-tailed t-test)
-
----
-
-## Validation and Testing
-
-Run unit tests:
-
-```bash
-pytest tests/
-```
-
-Run integration tests:
-
-```bash
-python tests/integration_test_66sat.py
-```
-
-Expected outputs match paper results within experimental variance (±5% typical).
-
----
+Key test modules:
+- `test_preflight.py`: Environment and dependency checks
+- `test_experiment_integrity.py`: Verifies result file consistency
+- `test_module_evaluation.py`: Validates detector and MH-SKAP modules
 
 ## Citation
 
-If you use this code or data, please cite:
+If you use this code in your research, please cite:
 
 ```bibtex
-@article{rmsa-ipv6-2026,
-  title={Resilient Multi-homing Architecture for {LEO} Mega-Constellation Networks Based on {IPv6}},
-  author={[Anonymous for Review]},
-  journal={IEEE Transactions on Aerospace and Electronic Systems},
-  year={2026},
-  note={Under Review}
+@article{rmsa2024,
+  title={{RMSA}: An {IPv6}-Based Resilient Multi-Homing Architecture 
+         for {LEO} Satellite Networks},
+  author={[Authors]},
+  journal={IEEE Transactions on Mobile Computing},
+  note={Under review},
+  year={2024}
 }
 ```
 
----
-
 ## License
 
-This code is released under the MIT License for research purposes.
-
----
+This code is provided for reproducibility purposes in conjunction with the paper submission to IEEE Transactions on Mobile Computing. License terms will be finalized upon publication.
 
 ## Contact
 
-For questions or issues, please open a GitHub issue or contact the corresponding author.
-
-**Anonymous Submission** - Contact information will be provided upon acceptance.
+For questions regarding the implementation or experimental setup, please open an issue in this repository.

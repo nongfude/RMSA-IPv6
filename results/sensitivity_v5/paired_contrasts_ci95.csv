@@ -1,0 +1,131 @@
+factor,contrast,attack,metric,n_seeds,mean_difference,ci95_low,ci95_high
+duration,60s minus 20s for MPTCP,blackhole,decision_p95_ms,5,3.094385000113223,-12.379347908412509,18.568117908638957
+duration,60s minus 20s for MPTCP,blackhole,latency_p95_ms,5,-0.4358162537795408,-2.3432706944186497,1.4716381868595683
+duration,60s minus 20s for MPTCP,blackhole,mean_hops,5,0.5309999999999999,0.22041335687582603,0.8415866431241739
+duration,60s minus 20s for MPTCP,blackhole,pdr,5,-0.006888888888888886,-0.11434334156919362,0.10056556379141585
+duration,60s minus 20s for MPTCP,blackhole,target_hit,5,-0.0068888888888889,-0.11434334156919368,0.10056556379141587
+duration,60s minus 20s for MPTCP,link_flooding,decision_p95_ms,5,18.006442000987484,13.904413465692016,22.10847053628295
+duration,60s minus 20s for MPTCP,link_flooding,latency_p95_ms,5,-4.085897538010857,-6.787820199452748,-1.3839748765689666
+duration,60s minus 20s for MPTCP,link_flooding,mean_hops,5,-0.2379999999999999,-0.522449778301774,0.04644977830177413
+duration,60s minus 20s for MPTCP,link_flooding,pdr,5,0.16177777777777777,0.1479694446745205,0.17558611088103504
+duration,60s minus 20s for MPTCP,link_flooding,target_hit,5,0.39744444444444443,0.3773947140773419,0.417494174811547
+duration,60s minus 20s for RMSA,blackhole,decision_p95_ms,5,-0.8084470016910942,-3.115597404768946,1.498703401386758
+duration,60s minus 20s for RMSA,blackhole,latency_p95_ms,5,-2.15583070721994,-9.194225001655132,4.882563587215252
+duration,60s minus 20s for RMSA,blackhole,mean_hops,5,0.1462222222222227,-0.4016698932202425,0.6941143376646879
+duration,60s minus 20s for RMSA,blackhole,pdr,5,0.003999999999999992,-0.09464499486382712,0.1026449948638271
+duration,60s minus 20s for RMSA,blackhole,target_hit,5,0.004000000000000015,-0.09464499486382712,0.10264499486382715
+duration,60s minus 20s for RMSA,link_flooding,decision_p95_ms,5,-2.321026000681725,-9.153549096502251,4.511497095138802
+duration,60s minus 20s for RMSA,link_flooding,latency_p95_ms,5,4.098036279684171,-0.3954969779436315,8.591569537311974
+duration,60s minus 20s for RMSA,link_flooding,mean_hops,5,-0.5605555555555555,-0.8630345723151813,-0.2580765387959297
+duration,60s minus 20s for RMSA,link_flooding,pdr,5,0.2046666666666667,0.19035740396304868,0.2189759293702847
+duration,60s minus 20s for RMSA,link_flooding,target_hit,5,0.5282222222222223,0.521299987536068,0.5351444569083765
+duration,60s minus 20s for RMSA-no-q-update,blackhole,decision_p95_ms,5,-5.346175000850043,-14.634441574557385,3.9420915728573
+duration,60s minus 20s for RMSA-no-q-update,blackhole,latency_p95_ms,5,-0.40664294752323826,-10.213625754941509,9.400339859895032
+duration,60s minus 20s for RMSA-no-q-update,blackhole,mean_hops,5,0.5133333333333343,-0.17919012543639812,1.2058567921030667
+duration,60s minus 20s for RMSA-no-q-update,blackhole,pdr,5,0.004111111111111121,-0.09767154149607628,0.10589376371829852
+duration,60s minus 20s for RMSA-no-q-update,blackhole,target_hit,5,0.004111111111111121,-0.09767154149607632,0.10589376371829856
+duration,60s minus 20s for RMSA-no-q-update,link_flooding,decision_p95_ms,5,0.7518069988509651,-1.7841602576271494,3.28777425532908
+duration,60s minus 20s for RMSA-no-q-update,link_flooding,latency_p95_ms,5,4.100948334427545,-0.390504911278291,8.59240158013338
+duration,60s minus 20s for RMSA-no-q-update,link_flooding,mean_hops,5,-0.3774444444444434,-0.6934951281984948,-0.06139376069039204
+duration,60s minus 20s for RMSA-no-q-update,link_flooding,pdr,5,0.2046666666666667,0.19035740396304868,0.2189759293702847
+duration,60s minus 20s for RMSA-no-q-update,link_flooding,target_hit,5,0.5282222222222223,0.521299987536068,0.5351444569083765
+multi_access,K=1 to K=3 for MPTCP,blackhole,decision_p95_ms,3,-25.354885002282884,-28.521897689594642,-22.187872314971127
+multi_access,K=1 to K=3 for MPTCP,blackhole,latency_p95_ms,3,1.8651771368576628,-7.125196108737328,10.855550382452654
+multi_access,K=1 to K=3 for MPTCP,blackhole,mean_hops,3,0.5622222222222213,0.3161541553980099,0.8082902890464327
+multi_access,K=1 to K=3 for MPTCP,blackhole,pdr,3,0.06555555555555556,-0.21847545519513598,0.34958656630624707
+multi_access,K=1 to K=3 for MPTCP,blackhole,target_hit,3,0.06555555555555559,-0.218475455195136,0.3495865663062472
+multi_access,K=1 to K=3 for MPTCP,link_flooding,decision_p95_ms,3,-18.775969997659615,-51.89322411479757,14.341284119478338
+multi_access,K=1 to K=3 for MPTCP,link_flooding,latency_p95_ms,3,-1.9950301081521644,-7.999510228725361,4.009450012421032
+multi_access,K=1 to K=3 for MPTCP,link_flooding,mean_hops,3,0.46000000000000024,0.3343523898463576,0.5856476101536429
+multi_access,K=1 to K=3 for MPTCP,link_flooding,pdr,3,-0.018888888888888882,-0.05104792901731374,0.013270151239535972
+multi_access,K=1 to K=3 for MPTCP,link_flooding,target_hit,3,-0.052222222222222246,-0.06487083233421159,-0.03957361211023291
+multi_access,K=1 to K=3 for RMSA,blackhole,decision_p95_ms,3,16.80703666406771,14.535569422195564,19.078503905939854
+multi_access,K=1 to K=3 for RMSA,blackhole,latency_p95_ms,3,-0.8407171540232005,-7.072334627049201,5.3909003190028
+multi_access,K=1 to K=3 for RMSA,blackhole,mean_hops,3,0.07444444444444483,-0.5070969355978414,0.6559858244867312
+multi_access,K=1 to K=3 for RMSA,blackhole,pdr,3,0.1911111111111111,-0.27470304372312937,0.6569252659453515
+multi_access,K=1 to K=3 for RMSA,blackhole,target_hit,3,0.1911111111111111,-0.27470304372312937,0.6569252659453516
+multi_access,K=1 to K=3 for RMSA,link_flooding,decision_p95_ms,3,17.782223332748504,15.71779560270454,19.846651062792468
+multi_access,K=1 to K=3 for RMSA,link_flooding,latency_p95_ms,3,-48.92071053711289,-63.81697250970814,-34.02444856451764
+multi_access,K=1 to K=3 for RMSA,link_flooding,mean_hops,3,-1.0938888888888876,-1.6331421947559603,-0.5546355830218148
+multi_access,K=1 to K=3 for RMSA,link_flooding,pdr,3,-0.0005555555555555314,-0.06325417948167167,0.062143068370560606
+multi_access,K=1 to K=3 for RMSA,link_flooding,target_hit,3,-0.0005555555555555683,-0.016230211537084725,0.015119100425973588
+q_update,RMSA minus no-Q at 20s,blackhole,decision_p95_ms,5,0.36153300075965833,-0.5035850886723334,1.22665109019165
+q_update,RMSA minus no-Q at 20s,blackhole,latency_p95_ms,5,0.0,0.0,0.0
+q_update,RMSA minus no-Q at 20s,blackhole,mean_hops,5,0.0,0.0,0.0
+q_update,RMSA minus no-Q at 20s,blackhole,pdr,5,0.0,0.0,0.0
+q_update,RMSA minus no-Q at 20s,blackhole,target_hit,5,0.0,0.0,0.0
+q_update,RMSA minus no-Q at 20s,link_flooding,decision_p95_ms,5,0.34291700008907355,-0.3977403551722467,1.0835743553503938
+q_update,RMSA minus no-Q at 20s,link_flooding,latency_p95_ms,5,0.0,0.0,0.0
+q_update,RMSA minus no-Q at 20s,link_flooding,mean_hops,5,0.0,0.0,0.0
+q_update,RMSA minus no-Q at 20s,link_flooding,pdr,5,0.0,0.0,0.0
+q_update,RMSA minus no-Q at 20s,link_flooding,target_hit,5,0.0,0.0,0.0
+q_update,RMSA minus no-Q at 60s,blackhole,decision_p95_ms,5,4.899260999918607,-2.1983350520037783,11.996857051840994
+q_update,RMSA minus no-Q at 60s,blackhole,latency_p95_ms,5,-1.7491877596967016,-5.420973141643963,1.92259762225056
+q_update,RMSA minus no-Q at 60s,blackhole,mean_hops,5,-0.36711111111111167,-0.7187577590177929,-0.015464463204430456
+q_update,RMSA minus no-Q at 60s,blackhole,pdr,5,-0.00011111111111112848,-0.0038704355549428558,0.0036482133327205984
+q_update,RMSA minus no-Q at 60s,blackhole,target_hit,5,-0.00011111111111110628,-0.00387043555494285,0.003648213332720638
+q_update,RMSA minus no-Q at 60s,link_flooding,decision_p95_ms,5,-2.729915999443617,-7.9580332494889605,2.498201250601727
+q_update,RMSA minus no-Q at 60s,link_flooding,latency_p95_ms,5,-0.00291205474337346,-0.01099721488168072,0.005173105394933801
+q_update,RMSA minus no-Q at 60s,link_flooding,mean_hops,5,-0.18311111111111203,-0.38711959935306034,0.02089737713083628
+q_update,RMSA minus no-Q at 60s,link_flooding,pdr,5,0.0,0.0,0.0
+q_update,RMSA minus no-Q at 60s,link_flooding,target_hit,5,0.0,0.0,0.0
+routing_method,RMSA minus MPTCP at 20s,blackhole,decision_p95_ms,5,99.19538100097265,92.53504162997443,105.85572037197086
+routing_method,RMSA minus MPTCP at 20s,blackhole,latency_p95_ms,5,-13.316739126316188,-20.40294095265089,-6.230537299981485
+routing_method,RMSA minus MPTCP at 20s,blackhole,mean_hops,5,-0.8303333333333338,-1.4633442126979634,-0.1973224539687043
+routing_method,RMSA minus MPTCP at 20s,blackhole,pdr,5,0.42333333333333334,0.2099099487165993,0.6367567179500674
+routing_method,RMSA minus MPTCP at 20s,blackhole,target_hit,5,0.42333333333333334,0.2099099487165993,0.6367567179500674
+routing_method,RMSA minus MPTCP at 20s,link_flooding,decision_p95_ms,5,134.14797500205148,120.4533164354812,147.84263356862178
+routing_method,RMSA minus MPTCP at 20s,link_flooding,latency_p95_ms,5,-30.55331531946449,-37.86420959677649,-23.242421042152493
+routing_method,RMSA minus MPTCP at 20s,link_flooding,mean_hops,5,-1.2023333333333344,-1.3305267478658698,-1.074139918800799
+routing_method,RMSA minus MPTCP at 20s,link_flooding,pdr,5,0.0863333333333333,0.07061376032069143,0.10205290634597518
+routing_method,RMSA minus MPTCP at 20s,link_flooding,target_hit,5,0.1963333333333333,0.18102786927646297,0.21163879739020364
+routing_method,RMSA minus MPTCP at 60s,blackhole,decision_p95_ms,5,95.29254899916833,79.72990081651022,110.85519718182644
+routing_method,RMSA minus MPTCP at 60s,blackhole,latency_p95_ms,5,-15.036753579756587,-23.710082493081483,-6.3634246664316905
+routing_method,RMSA minus MPTCP at 60s,blackhole,mean_hops,5,-1.215111111111111,-2.13563145209885,-0.2945907701233722
+routing_method,RMSA minus MPTCP at 60s,blackhole,pdr,5,0.43422222222222223,0.2311963181867117,0.6372481262577327
+routing_method,RMSA minus MPTCP at 60s,blackhole,target_hit,5,0.43422222222222223,0.2311963181867117,0.6372481262577327
+routing_method,RMSA minus MPTCP at 60s,link_flooding,decision_p95_ms,5,113.82050700038228,95.6878768432936,131.95313715747096
+routing_method,RMSA minus MPTCP at 60s,link_flooding,latency_p95_ms,5,-22.36938150176946,-26.661930737765253,-18.076832265773668
+routing_method,RMSA minus MPTCP at 60s,link_flooding,mean_hops,5,-1.5248888888888898,-1.7615046155991967,-1.288273162178583
+routing_method,RMSA minus MPTCP at 60s,link_flooding,pdr,5,0.1292222222222222,0.11462488542036554,0.14381955902407886
+routing_method,RMSA minus MPTCP at 60s,link_flooding,target_hit,5,0.32711111111111113,0.31415620369021235,0.3400660185320099
+routing_method,RMSA minus RMSA-no-q-update at 20s,blackhole,decision_p95_ms,5,0.36153300075965833,-0.5035850886723334,1.22665109019165
+routing_method,RMSA minus RMSA-no-q-update at 20s,blackhole,latency_p95_ms,5,0.0,0.0,0.0
+routing_method,RMSA minus RMSA-no-q-update at 20s,blackhole,mean_hops,5,0.0,0.0,0.0
+routing_method,RMSA minus RMSA-no-q-update at 20s,blackhole,pdr,5,0.0,0.0,0.0
+routing_method,RMSA minus RMSA-no-q-update at 20s,blackhole,target_hit,5,0.0,0.0,0.0
+routing_method,RMSA minus RMSA-no-q-update at 20s,link_flooding,decision_p95_ms,5,0.34291700008907355,-0.3977403551722467,1.0835743553503938
+routing_method,RMSA minus RMSA-no-q-update at 20s,link_flooding,latency_p95_ms,5,0.0,0.0,0.0
+routing_method,RMSA minus RMSA-no-q-update at 20s,link_flooding,mean_hops,5,0.0,0.0,0.0
+routing_method,RMSA minus RMSA-no-q-update at 20s,link_flooding,pdr,5,0.0,0.0,0.0
+routing_method,RMSA minus RMSA-no-q-update at 20s,link_flooding,target_hit,5,0.0,0.0,0.0
+routing_method,RMSA minus RMSA-no-q-update at 60s,blackhole,decision_p95_ms,5,4.899260999918607,-2.1983350520037783,11.996857051840994
+routing_method,RMSA minus RMSA-no-q-update at 60s,blackhole,latency_p95_ms,5,-1.7491877596967016,-5.420973141643963,1.92259762225056
+routing_method,RMSA minus RMSA-no-q-update at 60s,blackhole,mean_hops,5,-0.36711111111111167,-0.7187577590177929,-0.015464463204430456
+routing_method,RMSA minus RMSA-no-q-update at 60s,blackhole,pdr,5,-0.00011111111111112848,-0.0038704355549428558,0.0036482133327205984
+routing_method,RMSA minus RMSA-no-q-update at 60s,blackhole,target_hit,5,-0.00011111111111110628,-0.00387043555494285,0.003648213332720638
+routing_method,RMSA minus RMSA-no-q-update at 60s,link_flooding,decision_p95_ms,5,-2.729915999443617,-7.9580332494889605,2.498201250601727
+routing_method,RMSA minus RMSA-no-q-update at 60s,link_flooding,latency_p95_ms,5,-0.00291205474337346,-0.01099721488168072,0.005173105394933801
+routing_method,RMSA minus RMSA-no-q-update at 60s,link_flooding,mean_hops,5,-0.18311111111111203,-0.38711959935306034,0.02089737713083628
+routing_method,RMSA minus RMSA-no-q-update at 60s,link_flooding,pdr,5,0.0,0.0,0.0
+routing_method,RMSA minus RMSA-no-q-update at 60s,link_flooding,target_hit,5,0.0,0.0,0.0
+witness_loss,witness_miss_20 versus complete witnesses,blackhole,decision_p95_ms,3,-4.824573336312215,-7.250513031067862,-2.398633641556569
+witness_loss,witness_miss_20 versus complete witnesses,blackhole,latency_p95_ms,3,0.47059005011549954,-0.5491750698724178,1.490355170103417
+witness_loss,witness_miss_20 versus complete witnesses,blackhole,mean_hops,3,0.0600000000000005,-0.06632789455250976,0.18632789455251075
+witness_loss,witness_miss_20 versus complete witnesses,blackhole,pdr,3,-0.03222222222222221,-0.06274032929216736,-0.0017041151522770581
+witness_loss,witness_miss_20 versus complete witnesses,blackhole,target_hit,3,-0.03222222222222223,-0.06274032929216733,-0.001704115152277131
+witness_loss,witness_miss_20 versus complete witnesses,link_flooding,decision_p95_ms,3,-3.7531750017175582,-5.012964881639988,-2.4933851217951286
+witness_loss,witness_miss_20 versus complete witnesses,link_flooding,latency_p95_ms,3,-0.08825817663387643,-0.468002461250335,0.2914861079825822
+witness_loss,witness_miss_20 versus complete witnesses,link_flooding,mean_hops,3,0.025555555555555998,-0.03004286095932166,0.08115397207043365
+witness_loss,witness_miss_20 versus complete witnesses,link_flooding,pdr,3,-0.0011111111111110998,-0.0058918363663882315,0.0036696141441660314
+witness_loss,witness_miss_20 versus complete witnesses,link_flooding,target_hit,3,-0.002777777777777768,-0.007558503033054979,0.0020029474774994433
+witness_loss,witness_miss_50 versus complete witnesses,blackhole,decision_p95_ms,3,-0.26402833718748536,-5.162632749855636,4.634576075480664
+witness_loss,witness_miss_50 versus complete witnesses,blackhole,latency_p95_ms,3,4.1594099624331164,-0.36776636355377423,8.686586288420006
+witness_loss,witness_miss_50 versus complete witnesses,blackhole,mean_hops,3,0.22277777777777766,0.005254778662665077,0.44030077689289027
+witness_loss,witness_miss_50 versus complete witnesses,blackhole,pdr,3,-0.10944444444444444,-0.20823324747227778,-0.010655641416611086
+witness_loss,witness_miss_50 versus complete witnesses,blackhole,target_hit,3,-0.10944444444444441,-0.20823324747227762,-0.010655641416611211
+witness_loss,witness_miss_50 versus complete witnesses,link_flooding,decision_p95_ms,3,-47.7724316690607,-246.02227173133957,150.47740839321818
+witness_loss,witness_miss_50 versus complete witnesses,link_flooding,latency_p95_ms,3,-0.30833795444086814,-1.6350090958012349,1.0183331869194985
+witness_loss,witness_miss_50 versus complete witnesses,link_flooding,mean_hops,3,0.07555555555555671,-0.03322564300893083,0.18433675412004424
+witness_loss,witness_miss_50 versus complete witnesses,link_flooding,pdr,3,-0.005555555555555536,-0.022288093949025655,0.011176982837914583
+witness_loss,witness_miss_50 versus complete witnesses,link_flooding,target_hit,3,-0.002777777777777768,-0.007558503033054979,0.0020029474774994433

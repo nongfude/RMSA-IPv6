@@ -1,0 +1,20 @@
+# Intermediate scalability configuration: 1056 satellites (48 planes x 22)
+constellation:
+  name: "Walker Delta 1056/48/1"
+  total_satellites: 1056
+  num_planes: 48
+  satellites_per_plane: 22
+  phase_factor: 1
+  altitude_km: 780
+  inclination_deg: 86.4
+
+infrastructure:
+  num_ground_stations: 200
+  num_user_terminals: 400
+
+links:
+  isl_max_range_km: 2800
+  isl_capacity_gbps: 10
+  user_sat_min_elevation_deg: 25
+  user_sat_capacity_mbps_min: 50
+  user_sat_capacity_mbps_max: 250

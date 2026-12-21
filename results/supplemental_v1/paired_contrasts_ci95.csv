@@ -1,0 +1,49 @@
+family,contrast,attack,metric,unit,n_seeds,mean_difference,ci95_low,ci95_high
+mechanism,RMSA minus RMSA-no-risk-guard,blackhole,pdr,percentage_points,5,41.06666666666667,19.57406022607549,62.55927310725785
+mechanism,RMSA minus RMSA-no-risk-guard,blackhole,target_hit,percentage_points,5,41.06666666666667,19.57406022607549,62.55927310725785
+mechanism,RMSA minus RMSA-no-risk-guard,blackhole,mean_hops,native,5,-0.8706666666666667,-1.5016178469145811,-0.2397154864187523
+mechanism,RMSA minus RMSA-no-risk-guard,blackhole,decision_p95_ms,native,5,-3.120231000010574,-17.4961571304142,11.25569513039305
+mechanism,RMSA minus RMSA-no-witness,blackhole,pdr,percentage_points,5,42.06666666666666,20.49251897158649,63.640814361746834
+mechanism,RMSA minus RMSA-no-witness,blackhole,target_hit,percentage_points,5,42.06666666666666,20.49251897158649,63.640814361746834
+mechanism,RMSA minus RMSA-no-witness,blackhole,mean_hops,native,5,-0.8946666666666673,-1.5181803865848922,-0.2711529467484425
+mechanism,RMSA minus RMSA-no-witness,blackhole,decision_p95_ms,native,5,-13.203690998990398,-23.297510477643367,-3.1098715203374283
+mechanism,RMSA minus RMSA-no-outcome-feedback,blackhole,pdr,percentage_points,5,0.20000000000000018,-0.0698219641181164,0.4698219641181167
+mechanism,RMSA minus RMSA-no-outcome-feedback,blackhole,target_hit,percentage_points,5,0.19999999999999796,-0.06982196411811918,0.46982196411811517
+mechanism,RMSA minus RMSA-no-outcome-feedback,blackhole,mean_hops,native,5,-0.0020000000000003127,-0.00907857388491133,0.005078573884910703
+mechanism,RMSA minus RMSA-no-outcome-feedback,blackhole,decision_p95_ms,native,5,-1.4670679999528544,-10.956765311949175,8.022629312043465
+mechanism,RMSA minus RMSA-no-risk-guard,ddos,pdr,percentage_points,5,17.033333333333335,13.724170006842446,20.34249665982422
+mechanism,RMSA minus RMSA-no-risk-guard,ddos,target_hit,percentage_points,5,23.966666666666665,14.767080614473954,33.166252718859376
+mechanism,RMSA minus RMSA-no-risk-guard,ddos,mean_hops,native,5,-1.2726666666666664,-2.720341342101908,0.17500800876857503
+mechanism,RMSA minus RMSA-no-risk-guard,ddos,decision_p95_ms,native,5,7.4729639999611575,-10.033883731476996,24.97981173139931
+mechanism,RMSA minus RMSA-no-witness,ddos,pdr,percentage_points,5,17.7,14.611746465396147,20.78825353460385
+mechanism,RMSA minus RMSA-no-witness,ddos,target_hit,percentage_points,5,24.9,15.777313219988265,34.02268678001173
+mechanism,RMSA minus RMSA-no-witness,ddos,mean_hops,native,5,-1.366333333333333,-2.837914283298522,0.10524761663185633
+mechanism,RMSA minus RMSA-no-witness,ddos,decision_p95_ms,native,5,-8.2167460000312,-19.379514444290045,2.946022444227646
+mechanism,RMSA minus RMSA-no-outcome-feedback,ddos,pdr,percentage_points,5,1.4333333333333331,-0.48913075755202556,3.355797424218692
+mechanism,RMSA minus RMSA-no-outcome-feedback,ddos,target_hit,percentage_points,5,2.1999999999999984,-1.9631249025454613,6.363124902545458
+mechanism,RMSA minus RMSA-no-outcome-feedback,ddos,mean_hops,native,5,-0.2689999999999994,-0.8199893221918186,0.2819893221918199
+mechanism,RMSA minus RMSA-no-outcome-feedback,ddos,decision_p95_ms,native,5,12.99331100000244,-25.440291636952193,51.42691363695707
+mechanism,RMSA minus RMSA-no-risk-guard,link_flooding,pdr,percentage_points,5,1.866666666666663,-0.35448941749157586,4.087822750824902
+mechanism,RMSA minus RMSA-no-risk-guard,link_flooding,target_hit,percentage_points,5,3.066666666666662,1.555833733035489,4.577499600297835
+mechanism,RMSA minus RMSA-no-risk-guard,link_flooding,mean_hops,native,5,-0.3430000000000007,-0.4370332220623493,-0.24896677793765212
+mechanism,RMSA minus RMSA-no-risk-guard,link_flooding,decision_p95_ms,native,5,-1.355537999863833,-10.05489786604138,7.343821866313714
+mechanism,RMSA minus RMSA-no-witness,link_flooding,pdr,percentage_points,5,0.8999999999999986,-0.33821012781875637,2.1382101278187537
+mechanism,RMSA minus RMSA-no-witness,link_flooding,target_hit,percentage_points,5,1.233333333333333,0.6194382223360064,1.8472284443306595
+mechanism,RMSA minus RMSA-no-witness,link_flooding,mean_hops,native,5,-0.21566666666666734,-0.2485701118453389,-0.1827632214879958
+mechanism,RMSA minus RMSA-no-witness,link_flooding,decision_p95_ms,native,5,-4.542842999869661,-11.353364890845064,2.2676788911057413
+mechanism,RMSA minus RMSA-no-outcome-feedback,link_flooding,pdr,percentage_points,5,0.09999999999999788,-0.013347896776375653,0.2133478967763714
+mechanism,RMSA minus RMSA-no-outcome-feedback,link_flooding,target_hit,percentage_points,5,0.0,0.0,0.0
+mechanism,RMSA minus RMSA-no-outcome-feedback,link_flooding,mean_hops,native,5,-0.005333333333334167,-0.008031552974514914,-0.0026351136921534185
+mechanism,RMSA minus RMSA-no-outcome-feedback,link_flooding,decision_p95_ms,native,5,-4.29886799991436,-10.433997786369392,1.8362617865406738
+witness_sensitivity,20% witnesses missing minus complete,blackhole,pdr,percentage_points,5,-2.9666666666666655,-4.468971782792318,-1.464361550541013
+witness_sensitivity,20% witnesses missing minus complete,blackhole,target_hit,percentage_points,5,2.9666666666666663,1.464361550541012,4.4689717827923205
+witness_sensitivity,50% witnesses missing minus complete,blackhole,pdr,percentage_points,5,-9.933333333333334,-14.066000344117386,-5.800666322549279
+witness_sensitivity,50% witnesses missing minus complete,blackhole,target_hit,percentage_points,5,9.93333333333333,5.80066632254928,14.06600034411738
+witness_sensitivity,80% witnesses missing minus complete,blackhole,pdr,percentage_points,5,-22.666666666666668,-27.777806421885348,-17.555526911447984
+witness_sensitivity,80% witnesses missing minus complete,blackhole,target_hit,percentage_points,5,22.666666666666664,17.555526911447984,27.777806421885348
+witness_sensitivity,20% witnesses missing minus complete,link_flooding,pdr,percentage_points,5,0.1333333333333342,-0.984930461642221,1.2515971283088896
+witness_sensitivity,20% witnesses missing minus complete,link_flooding,target_hit,percentage_points,5,0.16666666666666607,-0.08678693563194007,0.4201202689652722
+witness_sensitivity,50% witnesses missing minus complete,link_flooding,pdr,percentage_points,5,-0.23333333333332984,-1.4801601978734682,1.0134935312068085
+witness_sensitivity,50% witnesses missing minus complete,link_flooding,target_hit,percentage_points,5,0.23333333333333206,0.04823699298681129,0.4184296736798528
+witness_sensitivity,80% witnesses missing minus complete,link_flooding,pdr,percentage_points,5,-1.1333333333333306,-2.2611306664828503,-0.005536000183810862
+witness_sensitivity,80% witnesses missing minus complete,link_flooding,target_hit,percentage_points,5,1.0999999999999988,0.3596146386139177,1.8403853613860797
