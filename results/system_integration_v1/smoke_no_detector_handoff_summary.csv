@@ -1,2 +1,0 @@
-arm,attack,seed,packets,packet_pdr,alerts,handoffs,successfully_completed_handoffs,route_changes,sha256
-no_detector_handoff,blackhole,42,5400,0.9159259259259259,1,1,1,111,8561b0c1fae63635fae42933be0b681a8009148f3321e294c0986862bf687038
